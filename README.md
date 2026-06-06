@@ -17,9 +17,9 @@ Além da estrutura visual, o projeto também aplica boas práticas de HTML semâ
 
 ## Preview do projeto
 
-```md
+## Preview do projeto
+
 ![Preview do projeto](./assets/img/preview.png)
-```
 
 ---
 
