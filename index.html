@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description"
+    content="Página de listagem de vídeos inspirada no YouTube, criada para praticar CSS Grid Layout." />
+
+  <title>YouTube Grid Layout</title>
+
+  <!-- Arquivo principal de estilos -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <!--
+      app-shell é o Grid principal da página.
+
+      Estrutura:
+      1. topbar  = cabeçalho superior
+      2. sidebar = menu lateral
+      3. content = listagem dos vídeos
+    -->
+  <div class="app-shell">
+    <!-- =====================================================
+           TOPO / HEADER
+
+           O header está dividido em 3 áreas:
+           - esquerda: botão menu + logo
+           - centro: barra de busca
+           - direita: ações + avatar
+
+           Essa estrutura permite centralizar corretamente
+           a barra de pesquisa.
+      ====================================================== -->
+    <header class="topbar">
+      <!-- Área esquerda do topo -->
+      <div class="topbar-left">
+        <!-- Botão do menu usando imagem -->
+        <button class="icon-button menu-button" type="button" aria-label="Abrir menu">
+          <img src="./assets/icons/menu.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <!-- Logo do YouTube usando imagem -->
+        <a class="brand youtube-logo" href="#" aria-label="Página inicial do YouTube">
+          <img src="./assets/icons/youtube 1.png" alt="YouTube" />
+        </a>
+      </div>
+
+      <!-- Área central do topo: busca -->
+      <div class="topbar-center">
+        <form class="search" role="search" aria-label="Pesquisar vídeos">
+          <label class="sr-only" for="search-input">
+            Pesquisar vídeos
+          </label>
+
+          <input id="search-input" type="search" name="search" placeholder="" autocomplete="off" />
+
+          <button type="submit" aria-label="Buscar">
+            <img src="./assets/icons/search.svg" alt="" aria-hidden="true" />
+          </button>
+        </form>
+      </div>
+
+      <!-- Área direita do topo -->
+      <nav class="topbar-right" aria-label="Ações da conta">
+        <button class="icon-button" type="button" aria-label="Criar vídeo">
+          <img src="./assets/icons/video.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <button class="icon-button" type="button" aria-label="Notificações">
+          <img src="./assets/icons/bell.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <button class="avatar" type="button" aria-label="Perfil do usuário">
+          <img src="./assets/img/channels/avatar user.jpg" alt="Foto do usuário" />
+        </button>
+      </nav>
+    </header>
+
+    <!-- =====================================================
+           MENU LATERAL
+      ====================================================== -->
+    <aside class="sidebar" aria-label="Menu lateral">
+      <nav class="sidebar-nav">
+        <a class="sidebar-link sidebar-link--active" href="#">
+          <img src="./assets/icons/home.svg" alt="" aria-hidden="true" />
+          <span>Início</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/compass.svg" alt="" aria-hidden="true" />
+          <span>Explorar</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/youtube.svg" alt="" aria-hidden="true" />
+          <span>Inscrições</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/disc.svg" alt="" aria-hidden="true" />
+          <span>YouTube Music</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/thumbs-up.svg" alt="" aria-hidden="true" />
+          <span>Vídeos que gostei</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/clock.svg" alt="" aria-hidden="true" />
+          <span>Assistir mais tarde</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/download.svg" alt="" aria-hidden="true" />
+          <span>Downloads</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/film.svg" alt="" aria-hidden="true" />
+          <span>Filmes</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/book.svg" alt="" aria-hidden="true" />
+          <span>Aprender</span>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <img src="./assets/icons/award.svg" alt="" aria-hidden="true" />
+          <span>Esportes</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- =====================================================
+           CONTEÚDO PRINCIPAL
+      ====================================================== -->
+    <main class="content" aria-labelledby="page-title">
+      <h1 id="page-title" class="sr-only">Listagem de vídeos</h1>
+
+      <!--
+          videos-grid é o Grid principal do desafio.
+
+          No desktop:
+          - 4 colunas
+
+          Em telas menores:
+          - o CSS reduz para 3, 2 e 1 coluna.
+        -->
+      <section class="videos-grid" aria-label="Vídeos recomendados">
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Geração Tech Unimed - BH - Ciência de Dados">
+            <img src="./assets/img/thumbs/Ciencia de Dados Unimed BH.jpg"
+              alt="Thumbnail do vídeo Geração Tech Unimed - BH - Ciência de Dados" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">
+                  Geração Tech Unimed - BH - Ciência de Dados
+                </a>
+              </h2>
+              <p>2,1 mil visualizações</p>
+              <p>Transmitido há 2 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card video-card--selected">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Scrum Talks">
+            <img src="./assets/img/thumbs/Scrum Talks.jpg" alt="Thumbnail do vídeo Scrum Talks" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">Scrum Talks</a>
+              </h2>
+              <p>1,6 mil visualizações</p>
+              <p>Transmitido há 3 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Machine Learning Avançado - Fast Track">
+            <img src="./assets/img/thumbs/Machine Learning.jpg"
+              alt="Thumbnail do vídeo Machine Learning Avançado - Fast Track" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">
+                  Machine Learning Avançado - Fast Track
+                </a>
+              </h2>
+              <p>1,7 mil visualizações</p>
+              <p>Transmitido há 4 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Global Skills #2 - Project Planning">
+            <img src="./assets/img/thumbs/Project Planing.jpg"
+              alt="Thumbnail do vídeo Global Skills #2 - Project Planning" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">Global Skills #2 - Project Planning</a>
+              </h2>
+              <p>2,1 mil visualizações</p>
+              <p>Transmitido há 2 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Como aprender a programar Python do ZERO">
+            <img src="./assets/img/thumbs/Como aprender Phython do Zero.jpg"
+              alt="Thumbnail do vídeo Como aprender a programar Python do ZERO" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal Programação" />
+
+            <div>
+              <h2>
+                <a href="#">Como aprender a programar Python do ZERO</a>
+              </h2>
+              <p>711 visualizações</p>
+              <p>Transmitido há 2 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Geração Tech Unimed - BH - Ciência de Dados">
+            <img src="./assets/img/thumbs/Ciencia de Dados Unimed BH.jpg"
+              alt="Thumbnail do vídeo Geração Tech Unimed - BH - Ciência de Dados" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">
+                  Geração Tech Unimed - BH - Ciência de Dados
+                </a>
+              </h2>
+              <p>2,1 mil visualizações</p>
+              <p>Transmitido há 2 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Scrum Talks">
+            <img src="./assets/img/thumbs/Scrum Talks.jpg" alt="Thumbnail do vídeo Scrum Talks" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">Scrum Talks</a>
+              </h2>
+              <p>1,6 mil visualizações</p>
+              <p>Transmitido há 3 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Machine Learning Avançado - Fast Track">
+            <img src="./assets/img/thumbs/Machine Learning.jpg"
+              alt="Thumbnail do vídeo Machine Learning Avançado - Fast Track" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">
+                  Machine Learning Avançado - Fast Track
+                </a>
+              </h2>
+              <p>1,7 mil visualizações</p>
+              <p>Transmitido há 4 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Scrum Talks">
+            <img src="./assets/img/thumbs/Scrum Talks.jpg" alt="Thumbnail do vídeo Scrum Talks" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">Scrum Talks</a>
+              </h2>
+              <p>1,6 mil visualizações</p>
+              <p>Transmitido há 3 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Machine Learning Avançado - Fast Track">
+            <img src="./assets/img/thumbs/Machine Learning.jpg"
+              alt="Thumbnail do vídeo Machine Learning Avançado - Fast Track" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">
+                  Machine Learning Avançado - Fast Track
+                </a>
+              </h2>
+              <p>1,7 mil visualizações</p>
+              <p>Transmitido há 4 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Global Skills #2 - Project Planning">
+            <img src="./assets/img/thumbs/Project Planing.jpg"
+              alt="Thumbnail do vídeo Global Skills #2 - Project Planning" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal DIO" />
+
+            <div>
+              <h2>
+                <a href="#">Global Skills #2 - Project Planning</a>
+              </h2>
+              <p>2,1 mil visualizações</p>
+              <p>Transmitido há 2 dias</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <a class="video-card__thumb" href="#" aria-label="Assistir Como aprender a programar Python do ZERO">
+            <img src="./assets/img/thumbs//Como aprender Phython do Zero.jpg"
+              alt="Thumbnail do vídeo Como aprender a programar Python do ZERO" />
+          </a>
+
+          <div class="video-card__body">
+            <img class="video-card__channel" src="./assets/img/channels/Channel Avatar.svg" alt="Canal Programação" />
+
+            <div>
+              <h2>
+                <a href="#">Como aprender a programar Python do ZERO</a>
+              </h2>
+              <p>711 visualizações</p>
+              <p>Transmitido há 2 dias</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+
+</html>
