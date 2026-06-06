@@ -14,9 +14,6 @@ O objetivo principal da atividade é praticar os conceitos de **CSS Grid Layout*
 Além da estrutura visual, o projeto também aplica boas práticas de HTML semântico, organização de arquivos, acessibilidade básica e responsividade.
 
 ---
-
-## Preview do projeto
-
 ## Preview do projeto
 
 ![Preview do projeto](./assets/img/preview.png)
